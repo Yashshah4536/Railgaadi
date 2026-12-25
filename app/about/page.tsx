@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About & Attribution — RailGaadi",
   description: "Data sources, attribution, and information about RailGaadi.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

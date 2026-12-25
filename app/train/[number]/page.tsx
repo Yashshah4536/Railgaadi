@@ -16,6 +16,7 @@ export async function generateMetadata({
   return {
     title: `Train ${number} — RailGaadi`,
     description: `Live running status, location, delays, and route info for train ${number}.`,
+    alternates: { canonical: `/train/${number}` },
   };
 }
 

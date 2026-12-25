@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { SITE_URL, STRUCTURED_DATA } from "@/lib/site";
 import { QueryProvider } from "@/components/providers/QueryProvider";
 
 const inter = Inter({
@@ -10,6 +11,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "RailGaadi — Live Indian Train Tracker",
   description:
     "Track any Indian train live. See real-time location on an interactive map, delays, ETAs, and what's along the route — weather, rivers, mountains, landmarks.",
@@ -44,6 +46,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className={inter.className}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c") }}
+        />
         <QueryProvider>{children}</QueryProvider>
       </body>
     </html>

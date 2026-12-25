@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "RailGaadi — Track any Indian train live",
   description:
     "Search any Indian train by number or name. See live position, delay, ETAs, and what's along the route.",
+  alternates: { canonical: "/", types: { "text/markdown": "/index.html.md" } },
 };
 
 export default function HomePage() {
